@@ -168,11 +168,11 @@ Verified from `package.json`:
 
 ## Engineering quality
 
-Verified locally at the Phase 18 polish milestone (and unchanged by this documentation phase):
+Last run locally:
 
 | Signal | Status |
 | --- | --- |
-| Vitest | **58** files / **220** tests |
+| Vitest | **61** files / **236** tests |
 | Playwright | **38** tests |
 | TypeScript | `npm run typecheck` |
 | ESLint | `npm run lint` |
@@ -218,7 +218,19 @@ The demo workspace is intentionally **read-only** for protected mutations. Creat
 
 ## Screenshots
 
-Screenshot assets are not checked into the repository yet. Capture targets and naming conventions live in [docs/screenshots.md](docs/screenshots.md).
+Taken from the read-only demo workspace with sample data.
+
+![Overview with invoiced, paid, outstanding and overdue totals](docs/assets/screenshots/01-dashboard.png)
+
+| Invoices | Finance |
+| --- | --- |
+| ![Invoice list](docs/assets/screenshots/03-invoices.png) | ![Finance page](docs/assets/screenshots/05-finance.png) |
+
+| Analytics | Payments |
+| --- | --- |
+| ![Analytics page](docs/assets/screenshots/06-analytics.png) | ![Payment list](docs/assets/screenshots/04-payments.png) |
+
+Capture conventions live in [docs/screenshots.md](docs/screenshots.md).
 
 Recommended portfolio set: Dashboard, Customers, Invoices, Payments, Finance, Analytics, Team, Automations, Integrations, Settings.
 

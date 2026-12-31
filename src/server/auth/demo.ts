@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { getServerEnv, isDemoConfigured } from "@/config/env";
 import { getAuth } from "@/lib/auth";
 import { AppError } from "@/lib/errors/app-error";
+import { refreshDemoDates, seedDemoWorkspace } from "@/server/auth/demo-seed";
 import { logger } from "@/server/logging/logger";
 import { connectMongo } from "@/server/db/mongodb";
 import { ensureDefaultWorkspaceForUser } from "@/server/workspaces/service";
@@ -116,6 +117,17 @@ export async function ensureDemoAccount(): Promise<{
     await updateMembershipRole({
       membershipId: workspace.membership._id.toHexString(),
       role: "viewer",
+    });
+  }
+
+  try {
+    const { workspaceId } = workspace.membership;
+    await seedDemoWorkspace({ workspaceId, userId });
+    await refreshDemoDates({ workspaceId });
+  } catch (error) {
+    // Sample data is a nicety; never block the demo sign-in on it.
+    logger.error("Demo workspace seeding failed", {
+      reason: error instanceof Error ? error.message : "unknown",
     });
   }
 

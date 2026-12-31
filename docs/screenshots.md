@@ -1,6 +1,6 @@
 # Screenshot plan
 
-SYLQEN does not currently check screenshot image assets into the repository (aside from `src/app/icon.svg`). Use this plan when capturing portfolio visuals from the live demo or a local seed workspace.
+Screens 1 to 6 are captured under `docs/assets/screenshots/`. Use this plan to refresh them or capture the rest from the live demo or a local workspace.
 
 ## Capture guidelines
 

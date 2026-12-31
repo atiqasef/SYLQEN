@@ -23,13 +23,10 @@ describe("GoogleButton", () => {
     cleanup();
   });
 
-  it("shows a disabled placeholder when Google OAuth is not configured", () => {
-    render(<GoogleButton enabled={false} />);
+  it("renders nothing when Google OAuth is not configured", () => {
+    const { container } = render(<GoogleButton enabled={false} />);
 
-    const button = screen.getByRole("button", {
-      name: "Google sign-in not configured",
-    });
-    expect(button).toBeDisabled();
+    expect(container).toBeEmptyDOMElement();
     expect(signInSocial).not.toHaveBeenCalled();
   });
 
@@ -38,7 +35,11 @@ describe("GoogleButton", () => {
     signInSocial.mockResolvedValue({ data: {} });
 
     render(
-      <GoogleButton enabled callbackURL="/customers" label="Continue with Google" />,
+      <GoogleButton
+        enabled
+        callbackURL="/customers"
+        label="Continue with Google"
+      />,
     );
 
     await user.click(

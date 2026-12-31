@@ -78,38 +78,42 @@ export function LoginForm({
 
   return (
     <div className="space-y-5">
-      <div className="space-y-3">
-        <GoogleButton
-          enabled={googleEnabled}
-          callbackURL={nextPath}
-          disabled={pending || demoPending || facebookPending}
-          onBusyChange={(next) => {
-            setGooglePending(next);
-            if (next) {
-              setError(null);
-            }
-          }}
-          onError={setError}
-        />
-        <FacebookButton
-          enabled={facebookEnabled}
-          callbackURL={nextPath}
-          disabled={pending || demoPending || googlePending}
-          onBusyChange={(next) => {
-            setFacebookPending(next);
-            if (next) {
-              setError(null);
-            }
-          }}
-          onError={setError}
-        />
-      </div>
+      {googleEnabled || facebookEnabled ? (
+        <>
+          <div className="space-y-3">
+            <GoogleButton
+              enabled={googleEnabled}
+              callbackURL={nextPath}
+              disabled={pending || demoPending || facebookPending}
+              onBusyChange={(next) => {
+                setGooglePending(next);
+                if (next) {
+                  setError(null);
+                }
+              }}
+              onError={setError}
+            />
+            <FacebookButton
+              enabled={facebookEnabled}
+              callbackURL={nextPath}
+              disabled={pending || demoPending || googlePending}
+              onBusyChange={(next) => {
+                setFacebookPending(next);
+                if (next) {
+                  setError(null);
+                }
+              }}
+              onError={setError}
+            />
+          </div>
 
-      <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        <div className="h-px flex-1 bg-border" aria-hidden="true" />
-        <span>or continue with email</span>
-        <div className="h-px flex-1 bg-border" aria-hidden="true" />
-      </div>
+          <div className="text-muted-foreground flex items-center gap-3 text-xs">
+            <div className="bg-border h-px flex-1" aria-hidden="true" />
+            <span>or continue with email</span>
+            <div className="bg-border h-px flex-1" aria-hidden="true" />
+          </div>
+        </>
+      ) : null}
 
       <form
         className="space-y-4"
@@ -137,7 +141,7 @@ export function LoginForm({
             <Label htmlFor="password">Password</Label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-primary underline-offset-4 transition-ui hover:underline"
+              className="text-primary transition-ui text-xs font-medium underline-offset-4 hover:underline"
             >
               Forgot password?
             </Link>
@@ -161,7 +165,7 @@ export function LoginForm({
         </Button>
       </form>
 
-      <div className="space-y-3 border-t border-border pt-5">
+      <div className="border-border space-y-3 border-t pt-5">
         <Button
           type="button"
           variant="secondary"
@@ -171,7 +175,7 @@ export function LoginForm({
         >
           {demoPending ? "Opening demo…" : "Explore Demo"}
         </Button>
-        <p className="text-center text-xs leading-5 text-muted-foreground">
+        <p className="text-muted-foreground text-center text-xs leading-5">
           Demo access is read-only and clearly marked.{" "}
           {demoEnabled
             ? "No personal data is used."
@@ -179,11 +183,11 @@ export function LoginForm({
         </p>
       </div>
 
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-muted-foreground text-center text-sm">
         New to SYLQEN?{" "}
         <Link
           href="/register"
-          className="font-medium text-primary underline-offset-4 transition-ui hover:underline"
+          className="text-primary transition-ui font-medium underline-offset-4 hover:underline"
         >
           Create an account
         </Link>

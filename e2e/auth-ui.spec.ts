@@ -35,23 +35,15 @@ test.describe("authentication UI", () => {
     await expect(page).toHaveURL(/\/login/);
   });
 
-  test("login keeps social placeholders, email, and demo controls without real OAuth", async ({
+  test("login shows email and demo controls, and no social buttons without OAuth keys", async ({
     page,
   }) => {
     await page.goto("/login");
 
     // E2E server intentionally omits social credentials — no real OAuth.
-    const google = page.getByRole("button", {
-      name: "Google sign-in not configured",
-    });
-    await expect(google).toBeVisible();
-    await expect(google).toBeDisabled();
-
-    const facebook = page.getByRole("button", {
-      name: "Facebook sign-in not configured",
-    });
-    await expect(facebook).toBeVisible();
-    await expect(facebook).toBeDisabled();
+    await expect(
+      page.getByRole("button", { name: /Google|Facebook/ }),
+    ).toHaveCount(0);
 
     await expect(
       page.getByRole("button", { name: "Continue with email" }),
@@ -61,22 +53,14 @@ test.describe("authentication UI", () => {
     ).toBeVisible();
   });
 
-  test("register shows social placeholders without initiating real OAuth", async ({
+  test("register shows no social buttons without OAuth keys", async ({
     page,
   }) => {
     await page.goto("/register");
 
-    const google = page.getByRole("button", {
-      name: "Google sign-in not configured",
-    });
-    await expect(google).toBeVisible();
-    await expect(google).toBeDisabled();
-
-    const facebook = page.getByRole("button", {
-      name: "Facebook sign-in not configured",
-    });
-    await expect(facebook).toBeVisible();
-    await expect(facebook).toBeDisabled();
+    await expect(
+      page.getByRole("button", { name: /Google|Facebook/ }),
+    ).toHaveCount(0);
     await expect(
       page.getByRole("button", { name: "Create account" }),
     ).toBeVisible();

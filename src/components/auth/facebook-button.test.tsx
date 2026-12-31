@@ -23,13 +23,10 @@ describe("FacebookButton", () => {
     cleanup();
   });
 
-  it("shows a disabled placeholder when Facebook OAuth is not configured", () => {
-    render(<FacebookButton enabled={false} />);
+  it("renders nothing when Facebook OAuth is not configured", () => {
+    const { container } = render(<FacebookButton enabled={false} />);
 
-    const button = screen.getByRole("button", {
-      name: "Facebook sign-in not configured",
-    });
-    expect(button).toBeDisabled();
+    expect(container).toBeEmptyDOMElement();
     expect(signInSocial).not.toHaveBeenCalled();
   });
 

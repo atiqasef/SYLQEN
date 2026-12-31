@@ -22,7 +22,7 @@ export default async function LoginPage() {
   return (
     <AuthShell
       title="Sign in to SYLQEN"
-      description="Access your workspace with email, Google, Facebook, or the read-only demo."
+      description="Sign in to your workspace, or look around in the read-only demo."
     >
       <Suspense fallback={<Skeleton className="h-72 w-full" />}>
         <LoginForm

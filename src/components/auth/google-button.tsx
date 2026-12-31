@@ -77,19 +77,7 @@ export function GoogleButton({
   }
 
   if (!enabled) {
-    return (
-      <Button
-        type="button"
-        variant="outline"
-        className="w-full justify-center"
-        disabled
-        aria-disabled="true"
-        aria-label="Google sign-in not configured"
-      >
-        <GoogleMark />
-        Google sign-in not configured
-      </Button>
-    );
+    return null;
   }
 
   const isDisabled = disabled || pending;

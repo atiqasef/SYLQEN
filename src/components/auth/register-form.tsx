@@ -87,40 +87,44 @@ export function RegisterForm({
 
   return (
     <div className="space-y-5">
-      <div className="space-y-3">
-        <GoogleButton
-          enabled={googleEnabled}
-          label="Continue with Google"
-          callbackURL="/"
-          disabled={pending || facebookPending}
-          onBusyChange={(next) => {
-            setGooglePending(next);
-            if (next) {
-              setError(null);
-            }
-          }}
-          onError={setError}
-        />
-        <FacebookButton
-          enabled={facebookEnabled}
-          label="Continue with Facebook"
-          callbackURL="/"
-          disabled={pending || googlePending}
-          onBusyChange={(next) => {
-            setFacebookPending(next);
-            if (next) {
-              setError(null);
-            }
-          }}
-          onError={setError}
-        />
-      </div>
+      {googleEnabled || facebookEnabled ? (
+        <>
+          <div className="space-y-3">
+            <GoogleButton
+              enabled={googleEnabled}
+              label="Continue with Google"
+              callbackURL="/"
+              disabled={pending || facebookPending}
+              onBusyChange={(next) => {
+                setGooglePending(next);
+                if (next) {
+                  setError(null);
+                }
+              }}
+              onError={setError}
+            />
+            <FacebookButton
+              enabled={facebookEnabled}
+              label="Continue with Facebook"
+              callbackURL="/"
+              disabled={pending || googlePending}
+              onBusyChange={(next) => {
+                setFacebookPending(next);
+                if (next) {
+                  setError(null);
+                }
+              }}
+              onError={setError}
+            />
+          </div>
 
-      <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        <div className="h-px flex-1 bg-border" aria-hidden="true" />
-        <span>or continue with email</span>
-        <div className="h-px flex-1 bg-border" aria-hidden="true" />
-      </div>
+          <div className="text-muted-foreground flex items-center gap-3 text-xs">
+            <div className="bg-border h-px flex-1" aria-hidden="true" />
+            <span>or continue with email</span>
+            <div className="bg-border h-px flex-1" aria-hidden="true" />
+          </div>
+        </>
+      ) : null}
 
       <form
         className="space-y-4"
@@ -174,7 +178,7 @@ export function RegisterForm({
           />
           <p
             id="password-hint"
-            className="text-xs leading-5 text-muted-foreground"
+            className="text-muted-foreground text-xs leading-5"
           >
             {PASSWORD_HINT}
           </p>
@@ -192,9 +196,7 @@ export function RegisterForm({
             toggleLabelShow="Show confirm password"
             toggleLabelHide="Hide confirm password"
             disabled={busy}
-            aria-invalid={
-              error?.toLowerCase().includes("match") || undefined
-            }
+            aria-invalid={error?.toLowerCase().includes("match") || undefined}
           />
         </div>
 
@@ -205,11 +207,11 @@ export function RegisterForm({
         </Button>
       </form>
 
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-muted-foreground text-center text-sm">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-medium text-primary underline-offset-4 transition-ui hover:underline"
+          className="text-primary transition-ui font-medium underline-offset-4 hover:underline"
         >
           Sign in
         </Link>
